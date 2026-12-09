@@ -19,6 +19,14 @@ Sistema de edição de vídeos curtos do Abraão. Responder em português do Bra
 4. No projeto.json: `"narracao": {"arquivo": ..., "texto": ..., "voz": "fabiano", "palavras": ...}`. Com imagem ou áudio original desligado, o vídeo dura o tamanho da narração (curto repete em loop); a música faz ducking sob a voz.
 5. Créditos: conferir com `account_get_usage` antes de lote. Plano grátis não permite uso comercial (avisar antes de postar).
 
+## Vídeo ilustrado (tipo "criar", skill /criar)
+1. Roteiro em `cenas` (texto exato + prompt + destaque + movimento) → aprovação do usuário antes de gastar crédito.
+2. Narração do texto completo (seção acima) → `narracao_palavras.json`.
+3. Imagens: `creative_generate_image`, prompt = `estilos/imagem/<estilo>.json` prefixo + cena + sufixo, 9:16, mesmo flow_id, 1 por cena; baixar para `saida/<nome>/cenas/NN.png`.
+4. `python3 pipeline/cenas.py projetos/<nome>.json saida/<nome>/` → `cenas.mp4` + `cenas_tempos.json` (cada cena dura o trecho da narração dela).
+5. `entrada` = `saida/<nome>/cenas.mp4`, `audio.original: false` → `base.py` → `render.py` (destaques viram letreiros sozinhos).
+6. Sem texto dentro das imagens; pessoas reais só em silhueta; fatos com fonte.
+
 ## Ordem
 1. `bash setup.sh` (1x por sessão; `--sem-whisper` se o vídeo não tem fala)
 2. `python3 pipeline/analisar.py <video> saida/<nome>/` -> ler analise.json e folha.jpg

@@ -14,6 +14,7 @@ Bloco "camadas" do projeto.json:
   "progresso": {"cor": "#FFE600"}
   "versus":   {"estilo": "padrao", "esquerda": {"img": "zago.jpg", "nome": "ZAGO"}, "direita": {"img": "apollo.jpg", "nome": "APOLLO"},
               "foco": "center 25%" (opcional por lado), "de": 0, "ate": null}   -> cabecalho com 2 fotos + VS; titulo desce sozinho
+  "letreiros": [{"texto": "1947", "de": 2.0, "ate": 5.5, "estilo": "destaque-cena"}]  (+ automaticos das cenas)
   "cta":      {"estilo": "cta-bufaclips", "texto": "Você concorda?", "destaque": "concorda", "duracao": 3}  (ultimos N s)
 """
 import argparse, json, os, shutil, subprocess, sys
@@ -68,6 +69,16 @@ def main():
         C.pop("cta", None)
     if C.get("titulo") and not C["titulo"].get("texto"):
         C.pop("titulo")
+    # letreiros: destaques das cenas (cenas_tempos.json do cenas.py) + letreiros manuais
+    let = list(C.get("letreiros") or [])
+    tp = os.path.join(a.pasta, "cenas_tempos.json")
+    if os.path.exists(tp):
+        est_cena = C.get("letreiro_estilo", "destaque-cena")
+        let += [{"estilo": est_cena, "texto": t["destaque"], "de": t["de"] + 0.15, "ate": t["ate"] - 0.1}
+                for t in json.load(open(tp)) if t.get("destaque")]
+    if let:
+        C["letreiros"] = [{**l, "estilo": estilo("titulo", l.get("estilo", "destaque-cena"), l.get("ajustes"))} for l in let]
+    C.pop("letreiro_estilo", None)
     V = C.get("versus")
     if V and V.get("esquerda") and V.get("direita"):
         V = {**V, "estilo": estilo("versus", V.get("estilo", "padrao"), V.get("ajustes"))}

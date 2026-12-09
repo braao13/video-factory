@@ -33,7 +33,8 @@ export type Props = {
     legenda?: {estilo: EstiloLegenda; cores_palavras?: Record<string, string[]>; y?: number} | null;
     titulo?: TextoCfg | null;
     cta?: (TextoCfg & {duracao?: number}) | null;
-    versus?: VersusCfg | null;   // cabecalho com 2 fotos redondas + VS   // texto final; aparece nos ultimos `duracao` s (padrao 3)
+    versus?: VersusCfg | null;
+    letreiros?: TextoCfg[];   // textos com de/ate (ex.: destaque de cada cena: "1947")   // cabecalho com 2 fotos redondas + VS   // texto final; aparece nos ultimos `duracao` s (padrao 3)
     emojis?: Emoji[];
     zooms?: number[]; zoom_forca?: number;
     flashes?: number[];
@@ -210,6 +211,7 @@ export const Template: React.FC<Props> = ({video, palavras = [], camadas: C}) =>
 
       {C.versus && <Versus cfg={C.versus} />}
       {C.titulo && <Titulo cfg={C.titulo} />}
+      {(C.letreiros ?? []).map((l, i) => <Titulo key={`l${i}`} cfg={l} />)}
       {C.cta && <Titulo cfg={{...C.cta, de: C.cta.de ?? Math.max(0, durationInFrames / fps - (C.cta.duracao ?? 3))}} />}
 
       {(C.emojis ?? []).map((em, i) => (

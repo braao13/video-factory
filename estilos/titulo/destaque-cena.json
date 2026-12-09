@@ -1,0 +1,3 @@
+{"descricao": "Letreiro de destaque de cena (data, nome, número) em vídeo ilustrado. Caixa preta, texto creme, levemente inclinado.",
+ "tipo": "badge", "fonte": "Montserrat", "peso": 900, "tamanho": 78, "cor": "#F5ECD7", "fundo": "rgba(10,10,10,.88)",
+ "cor_destaque": "#E63946", "raio": 10, "rotacao": -2, "y": 260}
