@@ -1,5 +1,7 @@
 # video-factory
 
+> **Primeira vez aqui? Leia o [guia de instalação e uso](COMO-USAR.md).**
+
 Sistema de edição de vídeo curto (TikTok / Reels / Shorts) operado pelo Claude.
 Cada vídeo vira um `projeto.json`; o código fica aqui e não é reescrito a cada conversa.
 
