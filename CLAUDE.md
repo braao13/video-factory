@@ -12,6 +12,13 @@ Sistema de edição de vídeos curtos do Abraão. Responder em português do Bra
 - Não fazer espelhamento/ruído pra driblar direitos autorais em vídeo de terceiros.
 - Commit ao fim de cada entrega aprovada (projeto.json + presets novos).
 
+## Narração (ElevenLabs, pelo conector Elevenlabs_MCP — sem chave de API)
+1. Voz: apelido em `vozes.json` (voice_id só de lá ou do `creative_list_voices`). Modelo `eleven_v4`.
+2. Gerar: `creative_generate_speech` (texto exato do roteiro). Pegar a versão escolhida com `creative_get_generations` → baixar o `preview_url`/`full_res_url` com curl para `saida/<nome>/narracao.mp3`.
+3. Legenda: `python3 pipeline/narracao.py saida/<nome>/narracao.mp3 "<mesmo texto>" saida/<nome>/narracao_palavras.json`.
+4. No projeto.json: `"narracao": {"arquivo": ..., "texto": ..., "voz": "fabiano", "palavras": ...}`. Com imagem ou áudio original desligado, o vídeo dura o tamanho da narração (curto repete em loop); a música faz ducking sob a voz.
+5. Créditos: conferir com `account_get_usage` antes de lote. Plano grátis não permite uso comercial (avisar antes de postar).
+
 ## Ordem
 1. `bash setup.sh` (1x por sessão; `--sem-whisper` se o vídeo não tem fala)
 2. `python3 pipeline/analisar.py <video> saida/<nome>/` -> ler analise.json e folha.jpg

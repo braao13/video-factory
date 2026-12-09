@@ -1,0 +1,7 @@
+{
+  "_descricao": "Vozes da ElevenLabs (biblioteca, pt-BR) pra narracao. Use o apelido no projeto.json (narracao.voz). voice_id so desta lista ou do creative_list_voices.",
+  "fabiano": {"voice_id": "YLWkVeNgS4s1vu2HpB2Z", "nome": "Fabiano - Narrador Animado", "uso": "narrador animado, produtos, historias"},
+  "carlos": {"voice_id": "FCz3L3RfMxGO6lqZOqrl", "nome": "Carlos Augusto", "uso": "grave e animado"},
+  "nikolas": {"voice_id": "qFUlzR6oDn8rdvk5O5jr", "nome": "Nikolas - Animation - Narrative", "uso": "energico, humor, girias (recaps)"},
+  "_modelo": "eleven_v4 (aceita tags como [laughs], [whispering] no texto)"
+}
