@@ -74,7 +74,8 @@ def main():
     tp = os.path.join(a.pasta, "cenas_tempos.json")
     if os.path.exists(tp):
         est_cena = C.get("letreiro_estilo", "destaque-cena")
-        let += [{"estilo": est_cena, "texto": t["destaque"], "de": t["de"] + 0.15, "ate": t["ate"] - 0.1}
+        v = float(P.get("velocidade", 1.0))
+        let += [{"estilo": est_cena, "texto": t["destaque"], "de": t["de"] / v + 0.1, "ate": t["ate"] / v - 0.08}
                 for t in json.load(open(tp)) if t.get("destaque")]
     if let:
         C["letreiros"] = [{**l, "estilo": estilo("titulo", l.get("estilo", "destaque-cena"), l.get("ajustes"))} for l in let]

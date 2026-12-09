@@ -1,0 +1,6 @@
+{
+  "_descricao": "Padrões por tipo de projeto (campo \"tipo\" no projeto.json). Ordem: tipo < perfil < projeto (o projeto sempre vence).",
+  "criar": {"velocidade": 1.75, "layout": {"tipo": "tela-cheia"}, "silencio": {"ativo": false}, "audio": {"original": false}},
+  "corte": {},
+  "edicao": {}
+}

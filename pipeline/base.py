@@ -25,6 +25,7 @@ Campos do projeto.json usados aqui (todos opcionais exceto "entrada"):
   narracao       {"arquivo": "narracao.mp3", "texto": "...", "voz": "fabiano", "palavras": "narracao_palavras.json",
                   "atraso": 0.3, "folga": 0.8, "volume_db": 0, "volume_original_db": -14}
                  (o mp3 vem da ElevenLabs pelo conector; ver vozes.json e CLAUDE.md)
+  (com velocidade != 1 a narracao acelera junto, mantendo o tom; padrao do tipo "criar" = 1.75 em tipos.json)
   duracao        "narracao" = o video dura o tamanho da narracao (imagem/video curto repete em loop).
                  Padrao quando ha narracao e a entrada e imagem ou o audio original esta desligado.
 """
@@ -121,7 +122,8 @@ def main():
         # o video dura o tamanho da narracao (+ atraso + folga); se a imagem/video for curto, repete
         nd = duracao_arquivo(narr)
         alvo = N.get("atraso", 0.3) + nd + N.get("folga", 0.8)
-        b = a + alvo * vel
+        # a narracao acelera junto com o video: o fundo cobre a narracao em 1x e tudo vai pra `vel` no final
+        b = a + alvo
         loop = eh_imagem or (dur is not None and b > dur)
         segs = [[a, b]]
         usa_original = usa_original and not loop
@@ -192,10 +194,10 @@ def main():
     idx = 1
     if narr:
         inputs += ["-i", narr]
-        atraso_ms = int(N.get("atraso", 0.3) * 1000)
+        atraso_ms = int(N.get("atraso", 0.3) / vel * 1000)
         nvol = N.get("volume_db", 0)
         orig_vol = N.get("volume_original_db", -14)   # som original fica de fundo sob a narracao
-        fc.append(f"[{idx}:a]adelay={atraso_ms}|{atraso_ms},volume={nvol}dB,apad[narr]")
+        fc.append(f"[{idx}:a]{atempo(vel) + ',' if vel != 1 else ''}adelay={atraso_ms}|{atraso_ms},volume={nvol}dB,apad[narr]")
         idx += 1
         if falas:
             fc.append(f"[voz]volume={orig_vol}dB[vozb]"); falas = ["[vozb]"]
@@ -234,7 +236,7 @@ def main():
         # palavras da narracao (do transcrever.py rodado no mp3, alinhadas ao texto) -> soma o atraso
         ws = json.load(open(rel(N["palavras"])))
         at = N.get("atraso", 0.3)
-        json.dump([{"w": w["w"], "s": round(w["s"] + at, 3), "e": round(w["e"] + at, 3)} for w in ws],
+        json.dump([{"w": w["w"], "s": round((w["s"] + at) / vel, 3), "e": round((w["e"] + at) / vel, 3)} for w in ws],
                   open(os.path.join(out, "palavras.json"), "w"), ensure_ascii=False)
     elif P.get("palavras"):
         ws = json.load(open(rel(P["palavras"])))

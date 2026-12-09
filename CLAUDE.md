@@ -5,6 +5,7 @@ Sistema de edição de vídeos curtos do Abraão. Responder em português do Bra
 ## Regras
 - Todo vídeo vira `projetos/<nome>.json`. Ajuste pedido pelo usuário = editar o JSON e re-renderizar, não reescrever código.
 - Código novo só quando faltar um recurso; se criar, deixe genérico (parâmetro no JSON), nunca específico de um vídeo.
+- Padrões por tipo de projeto em `tipos.json` (prioridade: tipo < perfil < projeto).
 - Perfis de canal em `perfis/` (ex.: `bufaclips`): `"perfil": "nome"` no projeto.json aplica os padrões; o projeto sobrescreve.
 - Looks em `looks/`, estilos em `estilos/` (ganchos/CTAs por editoria em `estilos/ganchos.json`). Os aprovados são base mínima, não limite: proponha novos quando o vídeo pedir, e salve como preset se o usuário aprovar.
 - Medir antes de ajustar cor (`analisar.py`). Não clarear vídeo claro.
@@ -24,7 +25,8 @@ Sistema de edição de vídeos curtos do Abraão. Responder em português do Bra
 2. Narração do texto completo (seção acima) → `narracao_palavras.json`.
 3. Imagens: `creative_generate_image`, prompt = `estilos/imagem/<estilo>.json` prefixo + cena + sufixo, 9:16, mesmo flow_id, 1 por cena; baixar para `saida/<nome>/cenas/NN.png`.
 4. `python3 pipeline/cenas.py projetos/<nome>.json saida/<nome>/` → `cenas.mp4` + `cenas_tempos.json` (cada cena dura o trecho da narração dela).
-5. `entrada` = `saida/<nome>/cenas.mp4`, `audio.original: false` → `base.py` → `render.py` (destaques viram letreiros sozinhos).
+5. `entrada` = `saida/<nome>/cenas.mp4` → `base.py` → `render.py` (destaques viram letreiros sozinhos).
+   Padrões do tipo `criar` em `tipos.json`: **velocidade 1.75** (narração acelera junto, mantendo o tom), tela cheia, sem áudio original. Só mude se o usuário pedir.
 6. Sem texto dentro das imagens; pessoas reais só em silhueta; fatos com fonte.
 
 ## Ordem

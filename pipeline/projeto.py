@@ -15,9 +15,13 @@ def mesclar(base, cima):
 
 
 def carregar(caminho):
+    """Ordem de prioridade: tipos.json[tipo] < perfis/<perfil>.json < projeto.json."""
     P = json.load(open(caminho))
+    base = {}
+    tipos = os.path.join(RAIZ, "tipos.json")
+    if P.get("tipo") and os.path.exists(tipos):
+        base = dict(json.load(open(tipos)).get(P["tipo"], {}))
     if P.get("perfil"):
         perfil = json.load(open(os.path.join(RAIZ, "perfis", P["perfil"] + ".json")))
-        perfil = {k: v for k, v in perfil.items() if not k.startswith("_")}
-        P = mesclar(perfil, P)
-    return P
+        base = mesclar(base, {k: v for k, v in perfil.items() if not k.startswith("_")})
+    return mesclar(base, P)

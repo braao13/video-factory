@@ -14,7 +14,8 @@ Se o usuário digitou só `/criar`, ou não disse o tema, não comece. Responda 
 ```
 /criar
 TEMA: [ex.: guerra fria explicada em 60s]
-DURAÇÃO: 60s
+DURAÇÃO: 60s   [duração final, já em 1,75x]
+VELOCIDADE: 1.75x (padrão) | 1x | outra
 ESTILO DE IMAGEM: ilustracao-vintage | cartoon-3d | aquarela | [descreva]
 VOZ: fabiano | carlos | nikolas
 TOM: informativo | dramático | humor | curiosidade
@@ -23,12 +24,12 @@ MÚSICA: não | sim [anexar .mp3]
 OBS: [opcional — público, gancho, CTA, pontos obrigatórios]
 ```
 
-Se vier o tema mas faltar algum campo, use os padrões e diga em 1 linha quais usou: 60s, `ilustracao-vintage`, voz `fabiano`, tom informativo, sem música.
+Se vier o tema mas faltar algum campo, use os padrões e diga em 1 linha quais usou: 60s, velocidade 1,75x, `ilustracao-vintage`, voz `fabiano`, tom informativo, sem música.
 
 ## 1. Roteiro (aprovação obrigatória)
 
 1. Pesquise o tema na web antes de escrever. Fato histórico, data e número só entram com fonte. Liste as fontes pro usuário.
-2. Escreva o roteiro em **cenas** de 1 a 2 frases. São cerca de 2,5 palavras por segundo, então 60s dá umas 150 palavras e 8 a 12 cenas.
+2. Escreva o roteiro em **cenas** de 1 a 2 frases. O vídeo sai em **1,75x** por padrão (narração junto, mantendo o tom), então conte cerca de 4,4 palavras por segundo do vídeo final: 60s dá umas 260 palavras e 12 a 18 cenas. Em 1x, são cerca de 2,5 palavras por segundo.
    - Gancho forte na 1ª cena.
    - Uma ideia por cena.
    - Fechamento com CTA.
